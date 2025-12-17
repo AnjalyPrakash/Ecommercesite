@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,800&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: #000;
+}
+
+.container {
+    display: flex;
+    width: 900px;
+    height: 900px;
+    background: #fff;
+    margin: 20px;
+}
+
+.imgBx {
+    width: 50%;
+    background: #212121;
+    display: flex;
+    left:-10%
+    justify-content: center;
+    align-items: center;
+}
+
+.imgBx img {
+    width: 400px;
+    transition: .4s;
+}
+
+.details {
+    width: 50%;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.details h2 {
+    font-size: 2.4em;
+    color: #444;
+}
+
+.details p {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.details h3 {
+    font-size: 2.4em;
+    color: #555;
+}
+
+.details button {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 14px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 40px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/******** COLORS ********/
+.product-colors {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+    font-weight: 600;
+}
+
+.color-options {
+    display: flex;
+    gap: 10px;
+}
+
+.color-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.color-circle.active,
+.color-circle:hover {
+    border: 3px solid #000;
+}
+
+/******** SIZES ********/
+.sizes {
+    font-weight: 600;
+    margin: 12px 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.size {
+    padding: 6px 12px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.size.active,
+.size:hover {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+}

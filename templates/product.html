@@ -1,0 +1,118 @@
+{% load static %}
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'detail_static/style.css' %}">
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Product Image -->
+    <div class="imgBx">
+        <img id="mainProductImage" src="{{ product.image.url }}" alt="{{ product.name }}">
+    </div>
+
+    <!-- Product Details -->
+    <div class="details">
+        <div class="content">
+            <h2 style="margin-top:50px;">{{ product.name }}</h2>
+            <p>{{ product.description }}</p>
+
+            {% regroup varient by colour as colour_list %}
+
+            <!-- COLOUR OPTIONS -->
+            <div class="product-colors">
+                <p>Available Colors:</p>
+                <div class="color-options">
+                    {% for group in colour_list %}
+                        {% with v=group.list.0 %}
+                        <span class="color-circle"
+                              style="background-color: {{ v.colour }};"
+                              data-image="{{ v.image.url }}"
+                              data-colour="{{ v.colour }}">
+                        </span>
+                        {% endwith %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- SIZE OPTIONS -->
+            <p class="sizes">
+                Sizes:
+                <span class="size-options"></span>
+            </p>
+
+            <!-- STOCK -->
+            <p class="stock">Stocks Left :</p>
+
+            <!-- ADD TO CART FORM -->
+            <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+
+                <input type="hidden" name="colour" id="selectedColour">
+                <input type="hidden" name="size" id="selectedSize">
+                <input type="hidden" name="quantity" value="1">
+
+                <div style="display:flex;justify-content:center;align-items:center;gap:100px;">
+                    <h3>Rs. {{ product.price }}</h3>
+                    <button type="submit" style="height:50px;">Add to Cart</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script>
+$(".color-circle").click(function () {
+
+    let selectedColor = $(this).data("colour");
+    let newImg = $(this).data("image");
+
+    $("#mainProductImage").attr("src", newImg);
+
+    $(".color-circle").removeClass("active");
+    $(this).addClass("active");
+
+    $("#selectedColour").val(selectedColor);
+
+    $(".size-options").empty();
+    $(".stock").text("Stocks Left : ");
+
+    {% for v in varient %}
+        if ("{{ v.colour }}" === selectedColor) {
+            $(".size-options").append(
+                `<span class="size"
+                    data-size="{{ v.sizes }}"
+                    data-stock="{{ v.stock }}">
+                    {{ v.sizes }}
+                </span>`
+            );
+        }
+    {% endfor %}
+
+    $(".size").click(function () {
+        $(".size").removeClass("active");
+        $(this).addClass("active");
+
+        let stockValue = $(this).data("stock");
+        let selectedSize = $(this).data("size");
+
+        $(".stock").text("Stocks Left : " + stockValue);
+        $("#selectedSize").val(selectedSize);
+    });
+});
+
+// FORM VALIDATION
+$("form").submit(function () {
+    if (!$("#selectedColour").val() || !$("#selectedSize").val()) {
+        alert("Please select colour and size");
+        return false;
+    }
+});
+</script>
+
+</body>
+</html>
